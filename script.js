@@ -28,7 +28,7 @@ initializeTheme();
 
 function createTodoItem(text) {
   const listItem = document.createElement('li');
-  listItem.className = 'todo-item';
+  listItem.className = 'todo-item animate-in';
 
   const label = document.createElement('span');
   label.className = 'todo-text';
@@ -42,7 +42,16 @@ function createTodoItem(text) {
   deleteButton.type = 'button';
   deleteButton.textContent = 'Delete';
   deleteButton.addEventListener('click', () => {
-    todoList.removeChild(listItem);
+    listItem.classList.add('deleting');
+    listItem.addEventListener(
+      'transitionend',
+      () => {
+        if (listItem.parentNode) {
+          todoList.removeChild(listItem);
+        }
+      },
+      { once: true }
+    );
   });
 
   listItem.append(label, deleteButton);
@@ -54,6 +63,7 @@ todoForm.addEventListener('submit', (event) => {
   const value = todoInput.value.trim();
 
   if (!value) {
+    todoInput.focus();
     return;
   }
 
